@@ -1,0 +1,7 @@
+case_id,test_name,true_label,source,rationale
+s1,test_login[alpha-user],環境問題,synthetic,ConnectionError / Max retries exceeded — 連不到服務,與程式碼無關
+s2,test_login[beta-admin],環境問題,synthetic,NameResolutionError — DNS 無法解析,環境問題
+s3,test_api[gamma-POST-getItemList],程式bug,synthetic,API 回傳 status=500「not supported」,受測系統行為錯誤
+s4,test_admin_api[alpha-POST-summaryReport],程式bug,synthetic,回應缺少 API spec 要求的 currency 欄位,違反規格
+s5,test_user_api[beta-POST-getBalance],測試腳本問題,synthetic,腳本預期 201 但 API 正確回 200,assertion 預期值寫錯
+s6,test_admin_api[gamma-POST-userList],測試腳本問題,synthetic,測資(seed)已移除該帳號,fixture 過期

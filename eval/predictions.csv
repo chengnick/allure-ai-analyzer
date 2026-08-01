@@ -1,0 +1,7 @@
+﻿test_name,predicted_label_rule_only,predicted_conf_rule_only,predicted_label_full,predicted_conf_full
+test_admin_api[alpha-POST-summaryReport],不確定,low,不確定,low
+test_admin_api[gamma-POST-userList],不確定,low,不確定,low
+test_api[gamma-POST-getItemList],不確定,low,不確定,low
+test_login[alpha-user],環境問題,high,環境問題,high
+test_login[beta-admin],環境問題,high,環境問題,high
+test_user_api[beta-POST-getBalance],不確定,low,不確定,low

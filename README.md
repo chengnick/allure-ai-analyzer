@@ -83,6 +83,35 @@ allure-results/*.json
 
 ---
 
+## Evaluation
+
+把上面的設計主張變成可重現的數字。`eval/` 提供人工標註的 ground truth、一支收集預測的腳本、
+以及一支算指標的腳本(**刻意不引入 sklearn** — 指標全是計數,標準庫即可,維持兩個 runtime 依賴)。
+
+```bash
+python eval/run_eval.py --no-ai     # 收集規則層 / 完整流程預測 → eval/predictions.csv
+python eval/compute_metrics.py      # 算指標 → eval/results.md
+```
+
+**Rule-layer results**(6 筆去重後合成案例,實測;逐案明細見 [`eval/results.md`](eval/results.md)):
+
+| 指標 | 數值 | 對應的設計主張 |
+|------|------|----------------|
+| Rule-layer coverage 規則層覆蓋率 | **33%** (2/6) | 明確的環境失敗被規則零成本攔下 |
+| Rule-layer accuracy 命中準確率 | **100%** (2/2) | 規則命中的案例**零誤判** |
+| Confidently-wrong rate | **0%** (0/2) | 判為「確定」的沒有一個答錯 |
+
+`confidently-wrong = 0%` 是最關鍵的一個數字 — 呼應「寧可回不確定,也不要自信答錯」的設計哲學。
+
+> **Full-pipeline (rules + Gemini) accuracy** 需要在可連線 Gemini 的環境跑上面兩行,
+> `eval/compute_metrics.py` 會自動把 full 欄位的實測數字寫進 `eval/results.md`
+> (`results.md` 頂端會在偵測到 Gemini 未實際被呼叫時顯示提示)。
+>
+> 評測集目前皆為合成案例且都有明確正解,故「不確定精準度」列為 N/A;
+> 補入真實 Allure 失敗紀錄(`source=real`)可進一步提升說服力。
+
+---
+
 ## Usage with a real project
 
 ```bash
